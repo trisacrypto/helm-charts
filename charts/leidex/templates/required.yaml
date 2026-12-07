@@ -1,0 +1,10 @@
+{{/*
+This is not a template file but rather a quick verification that the values.yaml file
+contains all required information to install leidex.
+*/}}
+{{- if .Values.ingress.enabled -}}
+{{- $_ := required "leidex.origin is a required value when the ingress is enabled and must match the ingress hostname" .Values.leidex.origin }}
+{{- end -}}
+{{- if .Values.leidex.origin -}}
+{{- $_ := required "leidex.origin must be a full URL with a scheme, e.g. https://leidex.example.com" (include "leidex.host" .) }}
+{{- end -}}

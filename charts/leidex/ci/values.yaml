@@ -1,0 +1,12 @@
+leidex:
+  origin: https://leidex.example.com
+
+  allowedOrigins:
+  - "https://leidex.example.com"
+  - "https://app.example.com"
+
+  telemetry:
+    serviceName: "leidex"
+
+ingress:
+  enabled: true

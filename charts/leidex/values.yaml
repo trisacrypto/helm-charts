@@ -1,0 +1,132 @@
+# Default values for deploying LEIDex.
+# This is a YAML-formatted file.
+# Declare variables to be passed into your templates.
+
+# Name overrides: by default the name will be release-leidex and it is
+# recommended that the release name be the name of the environment. If you would like to
+# override the name, you can do so below; if you would like to override the -leidex
+# suffix, then use the fullnameOverride.
+nameOverride: ""
+fullnameOverride: ""
+
+# LEIDex is stateless, so the replicaCount can be increased to scale horizontally.
+# NOTE: this chart does not allow for autoscaling at this time.
+replicaCount: 1
+
+image:
+  repository: trisa/leidex
+  pullPolicy: Always
+  # Overrides the image tag whose default is the chart appVersion.
+  tag: ""
+
+imagePullSecrets: []
+
+# The following is the configuration for the LEIDex service.
+# These values are mounted into each pod as an environment variable.
+leidex:
+  # Required if the ingress is enabled, otherwise recommended.
+  # Set to the full URL that LEIDex is served from, which must match the ingress route
+  # and is used for the allowed origins setting in CORS and the telemetry service addr.
+  # Should be a full URL with scheme (e.g. https://) and no trailing slashes.
+  # If empty, LEIDex uses its own default for CORS (http://localhost:8000).
+  origin: ""
+
+  # The complete list of origins allowed for CORS. If empty, only the origin above is
+  # allowed. If specified, the origin above is not added to the list automatically.
+  # Should be full URLs with scheme (e.g. https://) and no trailing slashes.
+  allowedOrigins: []
+
+  # Maintenance mode is used to start LEIDex without connecting to external
+  # services and can be used to run the pod without starting the service for debugging.
+  maintenance: false
+
+  # Specify the mode of the server (release, debug, test)
+  # Only specify debug mode if you know what you're doing.
+  mode: release
+
+  # Specify a log level for the leidex service.
+  # Verbosity of logging: trace, debug, info, warn, error, fatal, panic
+  logLevel: info
+  consoleLog: false
+
+  telemetry:
+    # Disable OpenTelemetry by setting this value to false.
+    enabled: true
+
+    # Override the name of the service used for logging and telemetry.
+    # If empty, LEIDex uses its own default service name.
+    serviceName: ""
+
+    # The primary server name (host and port, if a port is used) of the service.
+    # If empty, the host of the origin above is used; if the origin is also empty then
+    # LEIDex infers the address from the pod hostname and bind port.
+    serviceAddr: ""
+
+# The minimum number of seconds for which a newly started pod should be ready
+minReadySeconds: 8
+
+# The number of seconds to wait for the pod to terminate gracefully.
+terminationGracePeriodSeconds: 8
+
+# Additional pod spec configuration
+pod:
+  annotations: {}
+  labels: {}
+  securityContext: {}
+
+# Additional container spec configuration
+containers:
+  securityContext: {}
+
+# Define the port to bind the leidex service on. Note that this will also influence
+# the configuration of the server to bind to this port as well so it only has to be
+# defined once in this values file rather than multiple times.
+service:
+  type: ClusterIP
+  port: 8000
+
+# Configuration for the LEIDex ingress.
+# The hostname comes from the origin configuration above.
+# Currently setup for Traefik ingress controller.
+ingress:
+  enabled: false
+  apiVersion: traefik.io/v1alpha1
+  className: IngressRoute
+  annotations: {}
+  entryPoints:
+    - websecure
+  tls: {}
+
+# The liveness probe requires the web service to be enabled and running.
+livenessProbe:
+  httpGet:
+    path: /livez
+    port: http
+  initialDelaySeconds: 2
+  periodSeconds: 10
+
+# The readiness probe requires the web service to be enabled and running.
+readinessProbe:
+  httpGet:
+    path: /readyz
+    port: http
+  initialDelaySeconds: 2
+  periodSeconds: 10
+
+# Pod requested resources and limits.
+resources: {}
+#  requests:
+#    memory: "32Mi"
+#    cpu: "100m"
+#  limits:
+#    memory: "512Mi"
+#    cpu: "500m"
+
+# Node selector for the pods.
+nodeSelector: {}
+
+# Tolerations for the pods.
+tolerations: []
+
+# Affinity rules for the pods.
+affinity: {}

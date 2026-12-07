@@ -1,0 +1,19 @@
+Thank you for installing {{ .Chart.Name | title }} and facilitating Travel Rule compliance.
+{{ if .Values.leidex.origin }}
+You can reach your application via the following endpoints:
+
+  {{ .Values.leidex.origin }}
+{{- else }}
+No origin is configured; you can reach your application by port forwarding:
+
+  $ kubectl --namespace {{ .Release.Namespace }} port-forward svc/{{ include "leidex.fullname" . }} {{ .Values.service.port }}:{{ .Values.service.port }}
+{{- end }}
+
+To learn more about the release, try:
+
+  $ helm status {{ .Release.Name }}
+  $ helm get all {{ .Release.Name }}
+
+Labels added to all elements of the release are as follows:
+
+{{ include "leidex.labels" . | nindent 4 }}
