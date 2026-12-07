@@ -1174,6 +1174,24 @@ entries:
     urls:
     - https://github.com/trisacrypto/helm-charts/releases/download/envoy-0.1.0/envoy-0.1.0.tgz
     version: 0.1.0
+  leidex:
+  - apiVersion: v2
+    appVersion: 1.0.0
+    created: "2026-12-07T23:26:12.631967342Z"
+    description: Provides an MCP server interface to the GLEIF database for counterparty
+      resolution.
+    digest: 387f983c37e711b3e40f20169f8652c7581685703155f0e147ff74162eb16da7
+    icon: https://trisa.dev/favicon.png
+    maintainers:
+    - email: support@rotational.io
+      name: Rotational Labs
+    name: leidex
+    sources:
+    - https://github.com/trisacrypto/leidex
+    type: application
+    urls:
+    - https://github.com/trisacrypto/helm-charts/releases/download/leidex-1.0.0/leidex-1.0.0.tgz
+    version: 1.0.0
   regioninfo:
   - apiVersion: v2
     created: "2026-10-21T15:53:35.485762208Z"
@@ -1223,4 +1241,4 @@ entries:
     urls:
     - https://github.com/trisacrypto/helm-charts/releases/download/regioninfo-1.1.0/regioninfo-1.1.0.tgz
     version: 1.1.0
-generated: "2026-11-24T22:01:09.968667766Z"
+generated: "2026-12-07T23:26:12.632195239Z"
