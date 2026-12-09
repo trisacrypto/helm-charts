@@ -20,6 +20,10 @@ env:
     {{- include "daybreak.secretValue" .Values.daybreak.google.clientID | nindent 4 }}
   - name: GOOGLE_CLIENT_SECRET
     {{- include "daybreak.secretValue" .Values.daybreak.google.clientSecret | nindent 4 }}
+  - name: ENDEAVOR_CLIENT_ID
+    {{- include "daybreak.secretValue" .Values.daybreak.endeavor.clientID | nindent 4 }}
+  - name: ENDEAVOR_CLIENT_SECRET
+    {{- include "daybreak.secretValue" .Values.daybreak.endeavor.clientSecret | nindent 4 }}
   - name: DAYBREAK_AUTH_ALLOWED_DOMAINS
     value: {{ include "comma" .Values.daybreak.auth.allowedDomains | quote }}
   - name: DAYBREAK_AUTH_SESSION_KEY

@@ -58,6 +58,14 @@ daybreak:
       value: ""
       secretKeyRef: null
 
+  endeavor:
+    clientID:
+      value: ""
+      secretKeyRef: null
+    clientSecret:
+      value: ""
+      secretKeyRef: null
+
   auth:
     allowedDomains:
     - "travelrule.io"
